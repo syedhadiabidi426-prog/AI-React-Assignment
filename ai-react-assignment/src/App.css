@@ -447,6 +447,11 @@
   font-weight: 650;
 }
 
+.task-status.pending {
+  background: #fff5e8;
+  color: #a96a19;
+}
+
 .task-actions,
 .edit-task-form {
   display: flex;
