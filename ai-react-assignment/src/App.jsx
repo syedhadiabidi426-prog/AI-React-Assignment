@@ -113,7 +113,9 @@ function TaskItem({ task, selected, onSelect, onEdit, onDelete }) {
       ) : (
         <>
           <span className="task-title">{task.title}</span>
-          {task.completed && <span className="task-status">Done</span>}
+          <span className={`task-status${task.completed ? '' : ' pending'}`}>
+            {task.completed ? 'Completed' : 'Pending'}
+          </span>
           <div className="task-actions">
             <button
               className="task-action edit-task"
@@ -183,7 +185,7 @@ function App() {
   const allTasksSelected = tasks.length > 0 && selectedCount === tasks.length
   const allSelectedCompleted = selectedCount > 0 && selectedTasks.every((task) => task.completed)
   const visibleTasks = tasks.filter((task) => {
-    if (filter === 'active') return !task.completed
+    if (filter === 'pending') return !task.completed
     if (filter === 'completed') return task.completed
     return true
   })
@@ -265,7 +267,7 @@ function App() {
 
           <div className="list-toolbar">
             <div className="filter-tabs" role="group" aria-label="Filter tasks">
-              {['all', 'active', 'completed'].map((option) => (
+              {['all', 'pending', 'completed'].map((option) => (
                 <button
                   className={filter === option ? 'filter-tab selected' : 'filter-tab'}
                   key={option}
